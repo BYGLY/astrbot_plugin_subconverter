@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" width="140" height="140" alt="SubConverter 插件 Logo">
+</p>
+
 # AstrBot SubConverter 订阅转换插件
 
 通过 AstrBot 指令调用 [SubConverter](https://github.com/tindy2013/subconverter)，把已有的机场/节点订阅转换为 Mihomo、sing-box、Surge、Quantumult X、Loon 等客户端格式，并返回可直接导入客户端的远程转换订阅链接。
