@@ -1,0 +1,104 @@
+{
+  "public_base_url": {
+    "description": "对用户公开的转换服务地址。生成的订阅链接使用此地址，例如 https://subconverter.example.com",
+    "type": "string",
+    "default": "",
+    "obvious_hint": true,
+    "hint": "必填。请填写 SubConverter 的公网访问地址，不要填写 AstrBot 的地址"
+  },
+  "internal_base_url": {
+    "description": "AstrBot 所在机器访问 SubConverter 的地址，用于实际执行转换测试。若不需要测试可留空。",
+    "type": "string",
+    "default": "http://127.0.0.1:25500"
+  },
+  "verify_conversion": {
+    "description": "生成链接前，先通过内部地址请求一次转换接口，确认 SubConverter 实际转换成功。",
+    "type": "bool",
+    "default": true
+  },
+  "default_format": {
+    "description": "未指定格式时使用的默认格式（/订阅转换 <订阅链接>）。",
+    "type": "string",
+    "default": "clash",
+    "options": [
+      "clash",
+      "singbox",
+      "surge",
+      "quanx",
+      "loon"
+    ],
+    "labels": [
+      "Mihomo / Clash Meta",
+      "sing-box",
+      "Surge",
+      "Quantumult X",
+      "Loon"
+    ]
+  },
+  "remote_config_url": {
+    "description": "远程配置模板 URL。Clash/Mihomo 默认使用 ACL4SSR Full；如果服务器无法访问 GitHub，请在此填写你可访问的镜像地址。留空则不附加模板。",
+    "type": "string",
+    "default": "https://rules.acl4ssr.net/Clash/config/ACL4SSR_Online_Full.ini"
+  },
+  "template_only_for_clash": {
+    "description": "只在 Clash/Mihomo 格式时附加远程模板，避免将 Clash INI 模板错误用于其他格式。",
+    "type": "bool",
+    "default": true
+  },
+  "emoji": {
+    "description": "启用 Emoji 节点名称。",
+    "type": "bool",
+    "default": true
+  },
+  "skip_certificate_verify": {
+    "description": "跳过节点 TLS 证书验证（scv=true）。会降低 TLS 安全性。",
+    "type": "bool",
+    "default": false,
+    "hint": "默认关闭；仅在明确需要兼容自签证书节点时开启"
+  },
+  "udp": {
+    "description": "启用 UDP 参数（udp=true）。实际是否可用仍取决于节点和客户端。",
+    "type": "bool",
+    "default": true
+  },
+  "extra_params": {
+    "description": "额外转换参数，格式为 key=value&key2=value2。不要填写 url、target、config、token 等核心参数。",
+    "type": "string",
+    "default": ""
+  },
+  "admin_only": {
+    "description": "仅允许 AstrBot 管理员使用命令。建议保持开启。",
+    "type": "bool",
+    "default": true
+  },
+  "allow_group_usage": {
+    "description": "允许在群聊中使用。关闭时仅允许私聊，避免将含订阅凭据的链接发到群里。",
+    "type": "bool",
+    "default": false
+  },
+  "allowed_group_ids": {
+    "description": "允许使用的群号白名单。每行或逗号分隔一个群号；allow_group_usage 开启后仍需命中此列表。留空表示不允许任何群。",
+    "type": "text",
+    "default": ""
+  },
+  "timeout": {
+    "description": "内部转换测试超时时间（秒）。",
+    "type": "int",
+    "default": 25,
+    "slider": {
+      "min": 5,
+      "max": 90,
+      "step": 5
+    }
+  },
+  "max_subscription_url_length": {
+    "description": "允许输入的订阅 URL 最大长度。",
+    "type": "int",
+    "default": 4096
+  },
+  "allow_private_subscription_hosts": {
+    "description": "允许订阅地址指向 localhost、局域网或私有 IP。默认关闭，避免滥用转换服务访问内网地址。",
+    "type": "bool",
+    "default": false
+  }
+}

@@ -1,0 +1,38 @@
+name: astrbot_plugin_subconverter
+display_name: SubConverter 订阅转换
+short_desc: 通过 AstrBot 指令调用 SubConverter，生成 Mihomo、sing-box 等客户端的转换订阅链接
+desc: |
+  通过 AstrBot 指令调用 SubConverter，把已有的机场/节点订阅转换为
+  Mihomo（Clash Meta）、sing-box、Surge、Quantumult X、Loon 等客户端格式。
+
+  【命令】
+    /订阅转换 [格式] <订阅链接>
+    /转换帮助
+
+  【工作方式】
+    插件根据配置构造 SubConverter 的 /sub 转换 URL：
+    - public_base_url 用于生成回复给用户的公网订阅链接；
+    - internal_base_url 用于 AstrBot 所在机器实际请求一次转换，验证可用性；
+    - 可选远程模板（默认 ACL4SSR Full，仅用于 Clash/Mihomo）；
+    - 支持 emoji、udp、scv 与额外转换参数。
+
+  【安全默认值】
+    - 仅 AstrBot 管理员可用；
+    - 默认只允许私聊，群聊需显式开启并配置群号白名单；
+    - 日志不记录原始订阅地址；
+    - 默认拒绝 localhost、局域网、私有/保留 IP 作为订阅源；
+    - 默认不跳过 TLS 证书验证。
+
+  本插件不内置 SubConverter 服务，也不保存订阅内容；返回的是包含订阅凭据的
+  远程转换链接，请仅在私聊中发送并妥善保管。
+author: BYGLY
+version: 1.1.0
+repo: https://github.com/BYGLY/astrbot_plugin_subconverter
+astrbot_version: ">=4.28.0,<5"
+tags:
+  - subscription
+  - subconverter
+  - clash
+  - mihomo
+  - singbox
+  - proxy
