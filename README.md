@@ -2,10 +2,8 @@
 
 通过 AstrBot 指令调用 [SubConverter](https://github.com/tindy2013/subconverter)，把已有的机场/节点订阅转换为 Mihomo、sing-box、Surge、Quantumult X、Loon 等客户端格式，并返回可直接导入客户端的远程转换订阅链接。
 
-- 作者：BYGLY
 - 当前版本：1.1.0
 - 适用 AstrBot：`>=4.28.0,<5`
-- 仓库：<https://github.com/BYGLY/astrbot_plugin_subconverter>
 
 > 本插件不内置 SubConverter 服务，也不保存、解析或转发你的订阅内容；它只负责构造并验证 SubConverter 的转换链接。请自行部署并维护 SubConverter。
 
@@ -16,7 +14,7 @@
 - 可选远程配置模板（默认 ACL4SSR Full，仅用于 Clash/Mihomo）。
 - 生成链接前可先用内部地址请求一次 SubConverter，确认订阅与模板实际转换成功。
 - 支持 emoji、UDP、跳过 TLS 证书验证（`scv`）以及额外的 SubConverter 参数。
-- 安全默认值：仅管理员、仅私聊、日志不记录原始订阅 URL、默认拒绝内网/私有地址作为订阅源、默认不跳过 TLS 校验。
+- 安全默认值：仅管理员、仅私聊、日志不记录原始订阅 URL、默认拒绝内网/私有地址作为订阅源。
 
 ## 前置条件
 
