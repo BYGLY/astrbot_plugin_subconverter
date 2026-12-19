@@ -50,6 +50,8 @@ jobs:
           assert metadata["name"] == "astrbot_plugin_subconverter"
           assert metadata["version"] == "1.1.0"
           assert metadata["repo"].startswith("https://github.com/")
+          assert metadata["category"] == "utility"
+          assert (root / "logo.png").is_file()
           assert schema["public_base_url"]["default"] == ""
           assert schema["skip_certificate_verify"]["default"] is False
           print("metadata and schema OK")

@@ -29,6 +29,7 @@ author: BYGLY
 version: 1.1.0
 repo: https://github.com/BYGLY/astrbot_plugin_subconverter
 astrbot_version: ">=4.28.0,<5"
+category: utility
 tags:
   - subscription
   - subconverter

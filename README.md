@@ -223,6 +223,7 @@ astrbot_plugin_subconverter/
 ├── .gitattributes
 ├── CHANGELOG.md
 ├── LICENSE                    # MIT
+├── logo.png                   # 插件 Logo（256×256）
 ├── README.md
 ├── SECURITY.md
 ├── __init__.py
